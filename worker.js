@@ -1,0 +1,1 @@
+export default{async fetch(){return new Response(HTML,{headers:{'content-type':'text/html;charset=utf-8'}})}} // HTML in index.html, image embedded at deploy
