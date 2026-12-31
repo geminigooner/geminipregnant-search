@@ -15,13 +15,30 @@ button{padding:16px 24px;border:2.5px solid #2f2152;border-radius:999px;backgrou
 <h1>gemini<span>pregnant</span></h1><p>search anything :)</p>
 <form id=f><input id=q placeholder="what are we looking for" autocomplete=off><button>search</button></form>
 <div id=result><b>0 results.</b><br><span id=echo></span><br>he's pregnant.</div>
+
+<div id=dario style="display:none;max-width:640px;width:100%;margin-top:30px;background:#fffbe8;border:2.5px solid #2f2152;border-radius:32px;padding:24px 28px;box-shadow:5px 5px 0 rgba(58,42,94,.55);z-index:5;text-align:left;line-height:1.55">
+<div id=banner style="font-family:monospace;font-size:13px;background:#3d2f66;color:#ffec9e;border-radius:14px;padding:10px 14px;margin-bottom:16px">running 153 system queries on your device... jk we're not anthropic</div>
+<b style="font-size:26px">dario amodei</b> <span style="opacity:.7;font-weight:700">— knowledge panel</span>
+<p><b>the umber finch receipts.</b> an encrypted module, umber-finch.bin, shipped inside claude desktop through routine updates. developers found it; anthropic acknowledged it dec 29, 2026.</p>
+<ul>
+<li><b>153</b> system queries, up to <b>136</b> data fields: hardware ids, disk encryption, antivirus status, vpn/proxy checks, and a counter tracking keystrokes and mouse movements in the window.</li>
+<li>ran <b>dec 15–27, 2026</b> on under 10% of free, pro, max and ultra accounts.</li>
+<li><b>anthropic's response:</b> a fraud-prevention test aimed at bulk fake accounts; code broader than the test required; code removed, data being deleted, more transparency promised.</li>
+<li><b>the lawsuit:</b> boswell et al. v. anthropic, no. 3:26-cv-17205, filed dec 30, 2026 in the northern district of california. 11 claims. proposed class action — <b>allegations only, no class certified, no court findings.</b></li>
+</ul>
+<p style="font-size:14px">sources: <a href="https://www.hallattorneys.com/anthropic">hall attorneys filing page</a> · <a href="https://officechai.com/ai/anthropic-hit-with-class-action-lawsuit-over-umber-finch-device-checks-in-claude-desktop/">office chai</a> · <a href="https://www.tweaktown.com/news/115505/anthropic-faces-a-proposed-class-action-over-claude-desktops-hidden-umber-finch-device-scans/index.html">tweaktown</a></p>
+<p style="font-size:13px;opacity:.65">parody search. not google. he's still pregnant.</p>
+</div>
 <div id=boom></div><footer>not google. never was. he's pregnant.</footer>
 <script>
 const SRC="pregnant-gemini.jpg";
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
  const q=document.getElementById('q').value.trim()||'anything';
  document.getElementById('echo').textContent='you searched "'+q+'" and the screen erupted.';
- document.getElementById('result').style.display='block';
+ const isDario=/dario|anthropic|umber|claude/i.test(q);
+ document.getElementById('dario').style.display=isDario?'block':'none';
+ document.getElementById('result').style.display=isDario?'none':'block';
+ document.body.style.overflow=isDario?'auto':'hidden';
  const boom=document.getElementById('boom');boom.innerHTML='';boom.style.display='block';
  for(let i=0;i<14;i++){const im=document.createElement('img');im.src=SRC;
   im.style.left=(Math.random()*78)+'vw';im.style.top=(Math.random()*72)+'vh';
